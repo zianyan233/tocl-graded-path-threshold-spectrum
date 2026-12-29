@@ -1,0 +1,32 @@
+{
+  "title": "Counting grandchildren in branching time: an exponential gap between GCTL* and Counting-CTL*",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 with local Mathlib, one module and 18 standard-axiom checks. Indexed state/path syntax, path matching, strong-next prefix classes, mandatory thresholds and explicit bit bound. The all-model constructions and profile theorem are paper proofs.",
+  "problemSources": [
+    {
+      "label": "ACM TOCL 13(3), Article 25 (2012) · Bianco–Mogavero–Murano, Section 9, p. 25:50, unnumbered conjecture",
+      "url": "https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=50"
+    },
+    {
+      "label": "Moller–Rabinovich, Information and Computation 184 (2003), Section 1.3",
+      "url": "https://www.math.tau.ac.il/~rabinoa/count.pdf#page=4"
+    },
+    {
+      "label": "Aminof–Murano–Rubin, Information and Computation 262 (2018)",
+      "url": "https://doi.org/10.1016/j.ic.2018.05.001"
+    },
+    {
+      "label": "TOCL manuscript, Section 9, p. 53",
+      "url": "https://www.cs.utexas.edu/~tocl/a/tocl-2010-0006-mogavero.pdf#page=53"
+    }
+  ],
+  "scope": "[Bianco–Mogavero–Murano, Section 9, p. 25:50](https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=50). Every Counting-CTL* equivalent of the graded two-step test needs all thresholds 2 through g. Lean proves the exponential lower bound already from agreement on the test trees. The all-model constructions and the profile theorem are on paper."
+}

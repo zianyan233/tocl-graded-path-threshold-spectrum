@@ -1,0 +1,21 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Separation.liftWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.testIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.minCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.oneGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.twoGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.evalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.binaryLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.highBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.splitTest' depends on axioms: [propext, Quot.sound]
+'Separation.extendPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.sharedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.quotientBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.journalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\mathrm{GCTL}^{*}}
+\newcommand{\C}{\text{Counting-}\mathrm{CTL}^{*}}
+\newcommand{\E}{\mathrm E}
+\newcommand{\X}{\mathrm X}
+\newcommand{\U}{\mathrm U}
+\newcommand{\D}{\mathrm D}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\N}{\mathbb N}
+\title{Counting grandchildren in branching time:\\
+an exponential gap between GCTL$^*$ and Counting-CTL$^*$}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\makeatletter\begin{center}{\large\bfseries \@title\par}\medskip\@author\par\smallskip\small\@date\end{center}\makeatother
+\begin{abstract}\normalsize
+For every $g\ge2$, every Counting-CTL$^*$ formula equivalent to
+$\E^{\ge g}\X\X p$ must use each successor threshold from $2$ through $g$.
+This gives the exponential succinctness separation asked for by
+Bianco, Mogavero and Murano. The proof removes a single branch and
+tracks what the full path language can observe. With an additional
+constant-size conjunct requiring two children, the optimal target
+length is $\Theta(g\log g)$ in binary. We also characterize which
+queries on the multiset of children's counts are definable with a
+prescribed finite set of thresholds.
+\end{abstract}
+
+\section{The question and the bound}
+In the last paragraph of Section 9, on p.~25:50 of the published
+article~\cite{BMM}, Bianco, Mogavero and Murano conjecture an
+exponential succinctness advantage for graded path quantification over
+successor counting in CTL$^*$. The conjecture also appears in the
+LICS version~\cite{LICS}. This is a size question, not the adjacent
+expressiveness question: on total computation trees the results of
+Moller and Rabinovich~\cite{MR} and Aminof, Murano and Rubin~\cite{AMR}
+connect both languages to monadic path logic.
+
+The proof of Lemma 5.1 in~\cite{BMM} suggests splitting grandchildren
+between two children. Their Theorem 5.5 treats GCTL versus the graded
+$\mu$-calculus; see also~\cite{CSL}. A size lower bound there does not
+by itself transfer through an arbitrary translation from $\C$.
+We use a single strong-next test and prove a preservation lemma
+directly for both syntactic sorts of $\C$. No translation is needed.
+
+Let $\D^k q$ mean that at least $k$ distinct immediate successors
+satisfy $q$, and let $\spec(f)$ be the set of superscripts of these
+operators anywhere in $f$. Put
+\[
+ B_g=\E^{\ge g}\X\X p,\qquad
+ H=(\E^{\ge2}\X\top)\wedge\neg(\E^{\ge3}\X\top),\qquad
+ F_g=H\wedge B_g .
+\]
+We count syntax nodes and the digits of binary numerals, writing
+$\bits(k)=1+\lfloor\log_2 k\rfloor$ for $k\ge1$.
+This differs from the ceiling convention of~\cite[Sec.~3.1]{BMM}
+by at most one per numeral. Constants are harmless abbreviations.
+
+\begin{theorem}\label{main}
+For every $g\ge2$, if a $\C$ state formula $f$ is equivalent to
+$B_g$ or to $F_g$, then
+\[
+ \{2,\dots,g\}\subseteq\spec(f),\qquad
+ \|f\|\ \ge\ \sum_{k=2}^g\bits(k).
+\]
+Agreement on all finitely branching total computation trees already
+suffices. Both properties are definable in $\C$ on all Kripke
+structures, and the minimum binary length for $F_g$ is
+$\Theta(g\log g)$. For $g\ge3$ the displayed set is the least possible
+spectrum for either property.
+\end{theorem}
+
+In particular, for $g=2^{n+1}$, $n\ge1$, the length of $B_g$ is $n+6$
+under our convention and every equivalent target has length at least
+$(n+1)2^n$, just counting $2^n\le k<2^{n+1}$. This is an exponential
+lower bound, not a uniform upper bound on translations. The distinct
+threshold bound survives sharing of subformulas: unfolding a syntax
+DAG cannot introduce a new threshold.
+
+\section{What is counted}
+We use the prefix equivalence fixed at the start of Section 5
+of~\cite{BMM}, not an arbitrary equivalence from its general framework.
+A track is a nonempty finite walk; paths are maximal, hence infinite
+or ending at a dead end. A successful maximal path contributes its
+equivalence class. By Definition 5.1 there, two different paths from
+the same start are equivalent for $\psi$ when their longest common
+track is conservative: every extension to a track or path satisfies
+$\psi$. This includes the track itself, since a one-state continuation
+is allowed. Equivalently they share some conservative track, since
+extensions of one are conservative.
+
+\begin{lemma}\label{prefix}
+For $d\ge1$ and state formula $q$, the classes for strong $\X^d q$
+are in bijection with the walks of $d$ edges from the starting
+state whose final state satisfies $q$.
+\end{lemma}
+\begin{proof}
+A shorter track fails the test on itself. A track of at least $d$
+edges satisfies it precisely if its state at index $d$ satisfies $q$,
+and then every extension does. Consequently two successful paths
+are equivalent precisely when they agree through index $d$.
+Every such successful initial walk extends to a maximal path. The
+same walks are exactly the minimal conservative prefixes in the
+formulation of~\cite{AMR}.
+\end{proof}
+
+Thus $H$ tests for exactly two successors and $B_g$ tests a sum
+over successors of their numbers of $p$-successors. If two summands
+count the same endpoint, the walks still differ at the first step.
+No assumption of disjoint subtrees is needed for this description.
+
+The target syntax of~\cite[Sec.~1.3]{MR}, with $k\ge1$, is
+\[
+ \begin{aligned}
+ q&::=p\mid\neg q\mid q\wedge q\mid \E\alpha\mid\D^k q,\\
+ \alpha&::=q\mid\neg\alpha\mid\alpha\wedge\alpha\mid
+       \X\alpha\mid\alpha\,\U\,\alpha .
+ \end{aligned}
+\]
+Here $\E$ ranges over maximal paths from the current state,
+$\X$ takes the next suffix if it exists, and until uses a finite
+witness index with its left operand required strictly before that
+index. In particular $\D^1 q$ can be replaced by $\E\X q$.
+All lower-bound trees below are total.
+
+\section{The missing threshold}
+Let $S$ be a set of positive thresholds, and put $S^+=S\cup\{1\}$.
+Consider the disjoint union of two total trees. Suppose its vertices
+are partitioned into blocks of constant atomic valuation. Require
+that for each block, any two vertices in it, any union $U$ of blocks,
+and any $d\in S^+$, the two vertices agree on having at least $d$
+children in $U$.
+
+\begin{lemma}\label{invariance}
+Every $\C$ state formula with spectrum contained in $S$ is constant
+on each block. Path formulas with that restriction agree on paths in
+the same blocks pointwise.
+\end{lemma}
+\begin{proof}
+For each step of a path from one vertex there is a matching step
+from the other, by using threshold one and the block of the next
+vertex. Iteration matches the entire path, in either direction;
+there is no requirement of simultaneous distinct matches for
+different paths.
+
+Now argue by mutual structural induction. Atoms use the valuation and
+Booleans preserve agreement. For $\D^d q$ the truth set of $q$ is
+a union of blocks by induction, so the hypothesis applies. For
+$\E\alpha$ match a witnessing path and apply path induction, and
+conversely. A state test on a path uses its initial block. For $\X$
+pass to the corresponding suffixes. For $\U$ keep the witness
+index and use induction at that index and every earlier one.
+\end{proof}
+
+For integers $\ell\ge1$, $r\ge0$, let $T_{\ell,r}$ have two children
+$a,b$ of the root. Below $a$ start $\ell$ disjoint infinite rays;
+below $b$ start $r+1$ such rays. Label just the initial vertices of
+all left rays and of the first $r$ right rays by $p$. No other
+proposition holds. The extra unmarked right ray keeps $b$ live
+even when $r=0$.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Fix $2\le k\le g$ and compare
+\[
+                  T_{k,g-k}\quad\text{and}\quad T_{k-1,g-k}.
+\]
+Both pass $H$. By Lemma~\ref{prefix} the first has $g$ successful
+two-step walks and the second $g-1$. Pair the roots, the two copies
+of $a$, the two copies of $b$, and corresponding right-side vertices.
+For each distance from $a$, put all left ray vertices at that distance
+in one block across both trees. At every block except that of $a$ the
+successor counts into each union of blocks agree exactly. At $a$
+these counts are either both zero or $k$ and $k-1$. The only
+distinguishing threshold is $k$, and $k-1$ is positive.
+
+If $k$ were absent from $f$, Lemma~\ref{invariance} with
+$S=\spec(f)$ would force agreement at the roots. This contradiction
+applies separately to every $k$. Charging each required numeral once
+proves the length bound.
+\end{proof}
+
+For a finite-structure version, replace each ray after its initial
+vertex by an unmarked vertex with a self-loop. The same blocks
+(with one tail block on the left) satisfy exactly the same checks;
+the proof of Lemma~\ref{invariance} only needs totality, not acyclicity.
+At $k=1$ the matching argument would fail: ordinary path existence
+can detect the disappearance of an entire type.
+
+\section{Matching the spectrum}
+Use $C_0(q)=\top$, $C_1(q)=\E\X q$, and $C_i(q)=\D^i q$ for $i\ge2$.
+Write $P_i=C_i(p)$. A direct target equivalent of $F_g$ is
+\[
+ \D^2\top\ \wedge\ \neg\D^3\top\ \wedge\
+ \bigvee_{i=\lceil g/2\rceil}^{g}
+       \big( C_1(P_i)\wedge C_2(P_{g-i})\big).
+\]
+Indeed, when there are exactly two children, let their numbers of
+$p$-successors, capped at $g$, be $x\ge y$. The disjunct for $i$
+tests $x\ge i$ and $y\ge g-i$. If $x+y\ge g$, choose $i=x$;
+the converse follows by addition. The cap preserves the test even
+for infinite branching. This formula has $O(g\log g)$ binary length.
+
+For $B_g$ alone, disjoin over integer partitions
+$\lambda_1\ge\cdots\ge\lambda_s>0$ of $g$ the formulas
+\[
+                   \bigwedge_{j=1}^s C_j(P_{\lambda_j}).
+\]
+Given $g$ successful walks, group by first step and sort the positive
+group sizes. Conversely, for a true disjunct choose the children in
+order $j=1,\ldots,s$: at step $j$ at most $j-1$ of the at least $j$
+eligible children have been used. Take $\lambda_j$ distinct successful
+second steps there. This proves equivalence without any branching
+bound. No threshold outside $\{2,\ldots,g\}$ occurs. Together these
+constructions complete Theorem~\ref{main}. The partition construction
+is not claimed to be size optimal.
+
+\section{Which count queries can use a fixed set of thresholds?}
+The missing-threshold argument has a converse for a class of local
+queries. Work here on finitely branching total trees. Let $M$ be
+the finite nonempty multiset containing, for each child of the root,
+the number of its $p$-children, with zeros retained. A query is any
+Boolean function of $M$, independent of all other information.
+
+For finite $S$ as above, divide $\N$ (including zero) into cells by
+the tests $x\ge d$, $d\in S^+$: two numbers have the same cell if
+they pass the same tests. Let $\mathcal I$ be the set of cells and
+$c_I(M)$ the multiplicity in cell $I$. The profile consists of the bits
+\[
+     \left[\,\sum_{I\in J} c_I(M)\ \ge d\,\right],
+           \qquad J\subseteq\mathcal I,\quad d\in S^+ .
+\]
+
+\begin{theorem}\label{profile}
+A query of $M$ is definable by a $\C$ formula with spectrum contained
+in $S$ if and only if it is constant on equal profiles. Whenever it is
+definable, two levels of successor tests and Booleans suffice.
+\end{theorem}
+\begin{proof}
+For sufficiency, each cell has a child test given by the conjunction
+of the appropriate $P_d$ or $\neg P_d$. Disjoin these tests over $J$
+and apply $C_d$ at the root. This realizes each profile bit. There
+are finitely many bits, so a Boolean combination selects just the
+accepting profiles.
+
+For necessity, realize two multisets with identical profiles by
+trees with one child per entry $x$. At that child start $x$ marked
+rays and one unmarked ray, using a mark only at the initial vertex.
+No other labels hold. Put both roots in one block and group the
+children by cell. Group ray vertices by distance from their parent
+child and by whether their ray started marked. This partition
+preserves atomic valuations. At a child, counts into a union of
+blocks are $0,1,x$ or $x+1$. The last expression could cross a
+threshold \emph{inside} a cell. To prevent this, in both realizations
+use $L=\max S^+$ unmarked rays instead of one at each child.
+This does not change either multiset. The possible counts now are
+$0,L,x,x+L$; all comparisons with $S^+$ agree within a cell.
+At the roots the comparisons are precisely the profile bits.
+Ray successors are deterministic with matching blocks. The result
+follows from Lemma~\ref{invariance} and independence from the added
+unmarked rays.
+\end{proof}
+
+For example, single-cell tests alone would lose information:
+with $S=\{3\}$, multisets $\{0,1\}$ and $\{0,0,1\}$ agree on every
+individual cell test at $1$ and $3$, but differ on the union of
+all cells at $3$. The profile tests account for disjunctions inside
+a counting operator.
+
+\section{Verification and limits}
+The Lean file \texttt{Key.lean} uses indexed state and path syntax.
+It proves path lifting and invariance on the separating family,
+enumerates minimal conservative tracks, and relates them to successful
+maximal paths modulo shared conservative prefixes. The theorem
+\texttt{journalLower} quantifies over arbitrary target state formulas:
+it needs only agreement on every $T_{\ell,r}$, a necessary consequence
+of global equivalence. This weakens the premise, not the bound.
+The file also proves the threshold inclusion, binary cost bound,
+guarded variant and the arithmetic splitting identity.
+
+The interpretation of the journal's longest-common-track definition
+via shared conservative tracks, the embedding of the test trees into
+the general model class, the target constructions, the finite
+self-loop variant, and Theorem~\ref{profile} are paper arguments.
+No result on the optimal translation of arbitrary formulas,
+on unary source succinctness, or on other path equivalences is
+asserted. The comparison is with successor counting, not with
+operators counting positions along a path.
+
+\begin{thebibliography}{9}
+\bibitem{BMM} A. Bianco, F. Mogavero and A. Murano.
+\href{https://doi.org/10.1145/2287718.2287725}{Graded computation tree logic}.
+\emph{ACM Trans. Comput. Logic} 13(3), 25:1--25:53, 2012.
+\href{https://www.fabiomogavero.com/publications/jarticles/2012/bmm(tocl12).pdf\#page=50}{Author-hosted edition}, Definitions 3.1, 3.2, 5.1;
+Theorem 5.5; Section 9, p.~25:50.
+\bibitem{LICS} A. Bianco, F. Mogavero and A. Murano.
+\href{https://doi.org/10.1109/LICS.2009.28}{Graded computation tree logic}.
+\emph{LICS}, 342--351, 2009.
+\bibitem{CSL} A. Bianco, F. Mogavero and A. Murano.
+\href{https://doi.org/10.1007/978-3-642-15205-4_13}{Graded computation tree logic with binary coding}.
+\emph{CSL}, LNCS 6247, 125--139, 2010.
+\bibitem{MR} F. Moller and A. Rabinovich.
+\href{https://www.math.tau.ac.il/~rabinoa/count.pdf}{Counting on CTL$^*$: on the expressive power of monadic path logic}.
+\emph{Information and Computation} 184, 147--159, 2003.
+\bibitem{AMR} B. Aminof, A. Murano and S. Rubin.
+\href{https://doi.org/10.1016/j.ic.2018.05.001}{CTL$^*$ with graded path modalities}.
+\emph{Information and Computation} 262, 1--21, 2018.
+\end{thebibliography}
+\end{document}
