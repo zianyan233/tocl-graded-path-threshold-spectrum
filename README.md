@@ -1,5 +1,7 @@
 # Counting grandchildren in branching time: an exponential gap between GCTL* and Counting-CTL*
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25738224)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Bianco–Mogavero–Murano, Section 9, p. 25:50](https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=50). Every Counting-CTL* equivalent of the graded two-step test needs all thresholds 2 through g. Lean proves the exponential lower bound already from agreement on the test trees. The all-model constructions and the profile theorem are on paper.
